@@ -1,0 +1,83 @@
+graph TD
+    %% Definição de Estilos
+    classDef inicio fill:#2ecc71,stroke:#27ae60,color:#fff;
+    classDef preparacao fill:#3498db,stroke:#2980b9,color:#fff;
+    classDef analise fill:#f39c12,stroke:#e67e22,color:#fff;
+    classDef saida fill:#9b59b6,stroke:#8e44ad,color:#fff;
+    classDef comunicacao fill:#e74c3c,stroke:#c0392b,color:#fff;
+
+    Start((🟢 Início do Fluxo)) --> S1[1. PESQUISA, IDENTIFICAÇÃO E CARREGAMENTO]
+
+    subgraph S1 [Etapa 1 - Entrada de Dados]
+        direction TB
+        A1[Login e Autenticação no SIMLAM] --> A2[Pesquisa do Processo]
+        A2 --> A3[Importação dos Dados do Empreendimento<br>- Geometrias / Atributos]
+        A3 --> A4[Validação Inicial<br>- Duplicatas / Erros Geométricos]
+        A4 --> A5[Transformação e Padronização<br>- Sistema de Referência / Simplificação]
+        A5 --> A6[Integração com Bases Externas<br>- IBAMA / ICMBIO / FUNAI / INCRA]
+        A6 --> A7[Arquitetura de Dados<br>- PostGIS / Normalização / API]
+    end
+
+    S1 --> S2[2. MONITORAMENTO E AVALIAÇÃO]
+
+    subgraph S2 [Etapa 2 - Triagem]
+        direction TB
+        B1[Verificação de Status do Processo] --> B2[Análise de Sobreposição<br>- UCs / TIs / APPs]
+        B2 --> B3[Identificação de Áreas de Risco<br>- Desastres / Alta Densidade]
+        B3 --> B4[Geração de Alertas Críticos]
+    end
+
+    S2 --> S3{3. ANÁLISE ESPACIAL<br>FLUXO CONTÍNUO}
+
+    %% Divisão Lado Esquerdo (Preparação)
+    S3 --> Left[🔵 LADO ESQUERDO<br>Preparação e Transformação]
+    
+    subgraph Left [ ]
+        direction TB
+        L1[📤 Extração de Dados<br>- Tabelas e Geometrias]
+        L1 --> L2[🔄 Transformação<br>- Conversão de Coordenadas<br>- Generalização Cartográfica<br>- Redução de Detalhes]
+        L2 --> L3[📥 Carregamento<br>- Inserção em Camadas PostGIS]
+        L3 --> L4[⚙️ Configuração<br>- Índices Espaciais<br>- Buffers e Tolerâncias]
+    end
+
+    %% Divisão Lado Direito (Análise)
+    S3 --> Right[🟡 LADO DIREITO<br>Análise e Resultados]
+    
+    subgraph Right [ ]
+        direction TB
+        R1[🧮 Operações Espaciais<br>- Interseção / Diferença<br>- Cálculo de Áreas e Buffer]
+        R1 --> R2[🔍 Aplicação de Filtros<br>- Atributivos e Espaciais]
+        R2 --> R3[📊 Agrupamento e Sumarização<br>- Estatísticas por Categoria]
+        R3 --> R4[✅ Validação dos Resultados<br>- Conferência com Dados de Campo]
+        R4 --> R5[💾 Armazenamento de Resultados<br>- Tabelas e Geometrias Derivadas]
+    end
+
+    %% Conexão entre os lados (esquerdo alimenta o direito)
+    L4 -.-> R1
+
+    R5 --> S4[4. VISUALIZAÇÃO E APRESENTAÇÃO]
+
+    subgraph S4 [Etapa 4 - Saída de Dados]
+        direction TB
+        C1[🗺️ Geração de Mapas Dinâmicos<br>- Temáticos / Camadas] --> C2[📈 Dashboards Interativos<br>- Gráficos e Tabelas Dinâmicas]
+        C2 --> C3[🎛️ Personalização<br>- Filtros e Agrupamentos]
+        C3 --> C4[📂 Exportação Multi-formato<br>- PDF / HTML / CSV]
+    end
+
+    S4 --> S5[5. COMUNICADOS AOS ÓRGÃOS]
+
+    subgraph S5 [Etapa 5 - Finalização]
+        direction TB
+        D1[📝 Elaboração do Ofício<br>- Resumo da Análise / Anexos] --> D2[📨 Seleção dos Destinatários<br>- IDEFLOR BIO / IPHAN / ITERPA / SESPA]
+        D2 --> D3[📌 Registro de Envio no SIMLAM<br>- Atualização do Status]
+        D3 --> D4[🔄 Acompanhamento de Resposta<br>- Retorno à Etapa 2 ou 3 se necessário]
+    end
+
+    S5 --> End((🔚 Fim / Ciclo Concluído))
+
+    %% Aplicando estilos
+    class Start,inicio;
+    class Left,L1,L2,L3,L4,preparacao;
+    class Right,R1,R2,R3,R4,R5,analise;
+    class S4,C1,C2,C3,C4,saida;
+    class S5,D1,D2,D3,D4,comunicacao;
